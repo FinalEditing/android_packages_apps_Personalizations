@@ -592,6 +592,7 @@
     <string name="ts_no_keybox">No keybox loaded</string>
     <string name="ts_keybox_installed">Keybox installed</string>
     <string name="ts_keybox_imported">Keybox imported</string>
+    <string name="ts_keybox_exported">Keybox saved</string>
     <string name="ts_keybox_deleted">Keybox deleted</string>
     <string name="ts_delete_keybox_title">Delete keybox?</string>
     <string name="ts_delete_keybox_message">This will remove the currently installed keybox file.</string>
@@ -767,6 +768,7 @@
     <string name="hide_system_apps">Hide system apps</string>
     <string name="action_delete">Delete</string>
     <string name="action_import">Import</string>
+    <string name="action_export">Export</string>
     <string name="action_select_all">Select all</string>
     <string name="action_deselect_unnecessary">Deselect unnecessary</string>
     <string name="action_reset">Reset</string>
