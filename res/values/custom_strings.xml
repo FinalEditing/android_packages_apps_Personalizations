@@ -587,6 +587,7 @@
     <string name="tricky_store_title">TrickyStore</string>
     <string name="tricky_store_summary">Bypass hardware attestation checks using a custom keybox</string>
     <string name="ts_master_switch_title">Enable TrickyStore</string>
+    <string name="ts_keybox_extract_failed">Could not read a keybox from that file: %s</string>
     <string name="ts_keybox_management">Keybox management</string>
     <string name="ts_no_keybox">No keybox loaded</string>
     <string name="ts_keybox_installed">Keybox installed</string>
