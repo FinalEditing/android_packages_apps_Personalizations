@@ -28,6 +28,161 @@
         <item>2</item>
     </string-array>
 
+    <string-array name="dynamic_island_circle_priority_rule_entries">
+        <item>@string/dynamic_island_circle_priority_newest_main</item>
+        <item>@string/dynamic_island_circle_priority_keep_main</item>
+        <item>@string/dynamic_island_circle_priority_calls_first</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_priority_rule_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_tap_action_entries">
+        <item>@string/dynamic_island_circle_tap_open_popup</item>
+        <item>@string/dynamic_island_circle_tap_cycle_next</item>
+        <item>@string/dynamic_island_circle_tap_swap_main</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_tap_action_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_long_press_action_entries">
+        <item>@string/dynamic_island_circle_long_press_swap</item>
+        <item>@string/dynamic_island_circle_long_press_open_popup</item>
+        <item>@string/dynamic_island_circle_long_press_open_app</item>
+        <item>@string/dynamic_island_circle_long_press_dismiss</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_long_press_action_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_swipe_action_entries">
+        <item>@string/dynamic_island_circle_swipe_cycle_or_swap</item>
+        <item>@string/dynamic_island_circle_swipe_cycle_only</item>
+        <item>@string/dynamic_island_circle_swipe_swap</item>
+        <item>@string/dynamic_island_circle_swipe_dismiss</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_swipe_action_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_side_entries">
+        <item>@string/dynamic_island_circle_side_auto</item>
+        <item>@string/dynamic_island_circle_side_left</item>
+        <item>@string/dynamic_island_circle_side_right</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_side_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_alignment_entries">
+        <item>@string/dynamic_island_circle_alignment_keep_main</item>
+        <item>@string/dynamic_island_circle_alignment_center_pair</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_alignment_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_content_mode_entries">
+        <item>@string/dynamic_island_circle_content_auto</item>
+        <item>@string/dynamic_island_circle_content_icon_only</item>
+        <item>@string/dynamic_island_circle_content_artwork_priority</item>
+        <item>@string/dynamic_island_circle_content_progress_icon</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_content_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_waveform_style_entries">
+        <item>@string/dynamic_island_circle_waveform_classic</item>
+        <item>@string/dynamic_island_circle_waveform_symmetric</item>
+        <item>@string/dynamic_island_circle_waveform_artwork_overlay</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_waveform_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_animation_style_entries">
+        <item>@string/dynamic_island_circle_anim_elastic</item>
+        <item>@string/dynamic_island_circle_anim_scale_pop</item>
+        <item>@string/dynamic_island_circle_anim_slide_fade</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_animation_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_bg_mode_entries">
+        <item>@string/dynamic_island_circle_bg_solid_black</item>
+        <item>@string/dynamic_island_circle_bg_event_tinted</item>
+        <item>@string/dynamic_island_circle_bg_custom</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_bg_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="dynamic_island_circle_border_mode_entries">
+        <item>@string/dynamic_island_circle_border_follow_main</item>
+        <item>@string/dynamic_island_circle_border_event_accent</item>
+        <item>@string/dynamic_island_circle_border_none</item>
+        <item>@string/dynamic_island_circle_border_custom</item>
+    </string-array>
+    <string-array name="dynamic_island_circle_border_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="dynamic_island_border_mode_entries">
+        <item>@string/dynamic_island_border_default</item>
+        <item>@string/dynamic_island_border_event_accent</item>
+        <item>@string/dynamic_island_border_none</item>
+        <item>@string/dynamic_island_border_custom</item>
+    </string-array>
+    <string-array name="dynamic_island_border_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <string-array name="dynamic_island_auto_collapse_entries">
+        <item>@string/dynamic_island_auto_collapse_never</item>
+        <item>@string/dynamic_island_auto_collapse_5s</item>
+        <item>@string/dynamic_island_auto_collapse_10s</item>
+        <item>@string/dynamic_island_auto_collapse_15s</item>
+        <item>@string/dynamic_island_auto_collapse_30s</item>
+    </string-array>
+    <string-array name="dynamic_island_auto_collapse_values" translatable="false">
+        <item>0</item>
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>30</item>
+    </string-array>
+
     <!-- Animation Override -->
     <string-array name="anim_perf_override_entries">
         <item>Disabled</item>
