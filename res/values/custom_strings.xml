@@ -548,6 +548,9 @@
     <string name="pif_no_devices_found">No devices found</string>
     <string name="pif_no_api_key">Failed to extract Flash Tool API key</string>
     <string name="pif_imported_as">Imported as %1$s</string>
+    <string name="pif_file_too_large">Config file is too large</string>
+    <string name="pif_not_a_config">Not a valid PIF config</string>
+    <string name="pif_write_failed">Could not save config</string>
     <string name="pif_invalid_fingerprint">Invalid fingerprint format</string>
     <string name="pif_delete_title">Delete %1$s?</string>
     <string name="pif_delete_message">This configuration file will be permanently removed.</string>
@@ -625,6 +628,8 @@
     <string name="ts_chip_checking">Checking</string>
     <string name="ts_chip_unchecked">Not checked</string>
     <string name="ts_failed">Failed: %1$s</string>
+    <string name="ts_file_too_large">File is too large</string>
+    <string name="ts_write_failed">Could not save to settings</string>
     <string name="ts_revocation_status">Revocation status</string>
     <string name="ts_revocation_checking">Checking…</string>
     <string name="ts_revocation_valid">Not on Google\'s revocation list</string>
