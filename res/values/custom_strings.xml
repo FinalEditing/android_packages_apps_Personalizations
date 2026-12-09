@@ -992,9 +992,8 @@
     <string name="power_menu_type_legacy">Legacy (A7)</string>
 
     <!-- QuickSettings Refactor -->
-    <string name="qs_refactor_title">QuickSettings Refactor</string>
-    <string name="qs_refactor_summary">Some features will not work on the new QS</string>
-    <string name="qs_main_category">QS Refactor</string>
+    <string name="qs_main_category">Discover more!</string>
+    <string name="qs_mist_enabled_title">QuickSettings type</string>
 
     <!-- Miscellaneous/Spoofing -->
     <string name="spoofing_system_wide_category">System-Wide</string>
