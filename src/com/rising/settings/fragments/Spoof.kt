@@ -146,6 +146,8 @@ class Spoof : SettingsPreferenceFragment() {
 
         private const val TRICKYSTORE_ENABLED_KEY = "spoof_trickystore_enabled"
         private const val PIF_ENABLED_KEY = "spoof_pif_enabled"
+        private const val TRICKYSTORE_DEFAULT_PROP = "ro.rising.spoof.trickystore"
+        private const val PIF_DEFAULT_PROP = "ro.rising.spoof.pif"
         private const val PI_PHOTOS_SPOOF = "pi_photos_spoof"
         private const val PI_SNAPCHAT_SPOOF = "pi_snapchat_spoof"
         private const val KEY_TENSOR_TARGETS = "tensor_targets_settings"
@@ -191,11 +193,14 @@ class Spoof : SettingsPreferenceFragment() {
             val photosInstalled = remember { isInstalled(context, PHOTOS_PACKAGE) }
             val snapInstalled = remember { isInstalled(context, SNAPCHAT_PACKAGE) }
 
+            val defaultTs = if (SystemProperties.getBoolean(TRICKYSTORE_DEFAULT_PROP, true)) 1 else 0
+            val defaultPif = if (SystemProperties.getBoolean(PIF_DEFAULT_PROP, true)) 1 else 0
             var tsEnabled by remember(refreshKey) {
-                mutableStateOf(Settings.System.getInt(resolver, TRICKYSTORE_ENABLED_KEY, 1) != 0)
+                mutableStateOf(
+                    Settings.System.getInt(resolver, TRICKYSTORE_ENABLED_KEY, defaultTs) != 0)
             }
             var pifEnabled by remember(refreshKey) {
-                mutableStateOf(Settings.System.getInt(resolver, PIF_ENABLED_KEY, 1) != 0)
+                mutableStateOf(Settings.System.getInt(resolver, PIF_ENABLED_KEY, defaultPif) != 0)
             }
             var photosSpoof by remember(refreshKey) {
                 mutableStateOf(Settings.Secure.getInt(resolver, PI_PHOTOS_SPOOF, 1) != 0)
