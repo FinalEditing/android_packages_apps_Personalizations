@@ -77,11 +77,6 @@
             android:summary="@string/dynamic_bar_enable_summary"
             android:fragment="com.rising.settings.fragments.statusbar.DynamicBar" />
 
-        <com.android.settings.preferences.ui.AdaptivePreference
-            android:key="status_bar_dynamic_island"
-            android:title="@string/status_bar_dynamic_island_title"
-            android:summary="@string/status_bar_dynamic_island_summary"
-            android:fragment="com.rising.settings.fragments.statusbar.DynamicIslandSettings" />
 
         <!-- Cutout Progress -->
         <com.android.settings.preferences.ui.AdaptivePreference
