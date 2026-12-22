@@ -771,7 +771,7 @@ fun ExpressiveActionRow(
                 )
             }
             if (checked != null) {
-                val shapes = ToggleButtonDefaults.shapes()
+                val shapes = ToggleButtonDefaults.shapesFor(ButtonDefaults.MinHeight)
                 TonalToggleButton(
                     checked = checked,
                     onCheckedChange = { clickSound(); action.onClick() },
