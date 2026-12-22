@@ -135,8 +135,9 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         try {
             val json = getCurrentSettings()
 
-            val colorSource = json.optString("android.theme.customization.color_source", "home")
-            val useWallpaper = colorSource == "home" || colorSource == "lock"
+            // SystemUI writes home_wallpaper or lock_wallpaper; anything but preset is the wallpaper.
+            val colorSource = json.optString("android.theme.customization.color_source", "home_wallpaper")
+            val useWallpaper = colorSource != "preset"
             useWallpaperColors.isChecked = useWallpaper
 
             val style = json.optString("android.theme.customization.theme_style", "TONAL_SPOT")
@@ -354,7 +355,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 json.remove("android.theme.customization.system_palette")
                 json.remove("android.theme.customization.accent_color")
                 json.remove("_base_seed_color")
-                json.put("android.theme.customization.color_source", "home")
+                json.put("android.theme.customization.color_source", "home_wallpaper")
             } else {
                 json.put("android.theme.customization.color_source", "preset")
                 if (!json.has("_base_seed_color")) {
