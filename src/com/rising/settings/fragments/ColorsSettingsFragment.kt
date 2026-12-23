@@ -27,6 +27,7 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
+import com.android.systemui.monet.ColorScheme
 import org.json.JSONObject
 import com.android.settings.preferences.CustomSeekBarPreference
 import com.android.settings.utils.toArgb
@@ -391,11 +392,11 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         if (palette.matches(Regex("([0-9a-fA-F]{2})?[0-9a-fA-F]{6}"))) {
             return palette.takeLast(6).uppercase()
         }
-        val color = context?.let {
-            WallpaperManager.getInstance(it)
-                .getWallpaperColors(WallpaperManager.FLAG_SYSTEM)?.primaryColor
+        val colors = context?.let {
+            WallpaperManager.getInstance(it).getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
         } ?: return "6750A4"
-        return String.format("%06X", 0xFFFFFF and color.toArgb())
+        // The same choice as SystemUI, which skips the greys.
+        return String.format("%06X", 0xFFFFFF and ColorScheme.getSeedColor(colors))
     }
 
     private fun applySeedColor(color: ComposeColor) {
