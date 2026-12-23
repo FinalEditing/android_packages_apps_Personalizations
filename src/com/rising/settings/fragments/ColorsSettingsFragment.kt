@@ -271,6 +271,9 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
             dialog.setOnColorSelectedListener { color ->
                 applySeedColor(color)
                 updateSeedColorSummary()
+                // A picked color replaces the automatic wallpaper colors.
+                useWallpaperColors.isChecked = false
+                updateSeedColorDependency(false)
             }
             dialog.show(parentFragmentManager, WallpaperColorPickerDialogFragment.TAG)
         } catch (e: Exception) {
@@ -319,8 +322,8 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     }
 
     private fun updateSeedColorDependency(useWallpaper: Boolean) {
+        // Picking a color from the wallpaper stays available with the wallpaper colors on.
         seedColorPref.isEnabled = !useWallpaper
-        wallpaperSeedColorPref.isEnabled = !useWallpaper
     }
 
     private fun getCurrentSettings(): JSONObject {
