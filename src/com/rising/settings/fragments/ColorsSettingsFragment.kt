@@ -16,6 +16,7 @@
 
 package com.rising.settings.fragments
 
+import android.app.WallpaperManager
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
@@ -129,6 +130,11 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         updateSeedColorDependency(useWallpaperColors.isChecked)
         updateSecondarySeedColorSummary()
         updateSecondarySeedDependency(useSecondarySeed.isChecked)
+
+        // An open dialog comes back without its listener when the activity is recreated.
+        (parentFragmentManager.findFragmentByTag(WallpaperColorPickerDialogFragment.TAG)
+                as? WallpaperColorPickerDialogFragment)
+            ?.setOnColorSelectedListener(::onWallpaperColorPicked)
     }
 
     private fun loadCurrentSettings() {
@@ -179,6 +185,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
             KEY_USE_WALLPAPER -> {
                 val useWallpaper = newValue as Boolean
                 applyWallpaperColorsSetting(useWallpaper)
+                updateSeedColorSummary()
                 updateSeedColorDependency(useWallpaper)
                 return true
             }
@@ -268,17 +275,19 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private fun showWallpaperColorPickerDialog() {
         try {
             val dialog = WallpaperColorPickerDialogFragment.newInstance()
-            dialog.setOnColorSelectedListener { color ->
-                applySeedColor(color)
-                updateSeedColorSummary()
-                // A picked color replaces the automatic wallpaper colors.
-                useWallpaperColors.isChecked = false
-                updateSeedColorDependency(false)
-            }
+            dialog.setOnColorSelectedListener(::onWallpaperColorPicked)
             dialog.show(parentFragmentManager, WallpaperColorPickerDialogFragment.TAG)
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    private fun onWallpaperColorPicked(color: ComposeColor) {
+        applySeedColor(color)
+        updateSeedColorSummary()
+        // A picked color replaces the automatic wallpaper colors.
+        useWallpaperColors.isChecked = false
+        updateSeedColorDependency(false)
     }
 
     private fun showSecondarySeedColorPickerDialog() {
@@ -362,15 +371,31 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
             } else {
                 json.put("android.theme.customization.color_source", "preset")
                 if (!json.has("_base_seed_color")) {
-                    json.put("_base_seed_color", "6750A4")
-                    json.put("android.theme.customization.system_palette", "6750A4")
-                    json.put("android.theme.customization.accent_color", "6750A4")
+                    // Keep the color in use instead of jumping to the default one.
+                    val seedColor = getCurrentThemeColor(json)
+                    json.put("_base_seed_color", seedColor)
+                    json.put("android.theme.customization.system_palette", seedColor)
+                    json.put("android.theme.customization.accent_color", seedColor)
                 }
             }
             applySettings(json)
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    /** The color the theme takes from the wallpaper, as RRGGBB. */
+    private fun getCurrentThemeColor(json: JSONObject): String {
+        val palette = json.optString("android.theme.customization.system_palette")
+            .removePrefix("#")
+        if (palette.matches(Regex("([0-9a-fA-F]{2})?[0-9a-fA-F]{6}"))) {
+            return palette.takeLast(6).uppercase()
+        }
+        val color = context?.let {
+            WallpaperManager.getInstance(it)
+                .getWallpaperColors(WallpaperManager.FLAG_SYSTEM)?.primaryColor
+        } ?: return "6750A4"
+        return String.format("%06X", 0xFFFFFF and color.toArgb())
     }
 
     private fun applySeedColor(color: ComposeColor) {
